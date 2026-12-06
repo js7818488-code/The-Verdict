@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --paper-bg: #f8f3e8;
+    --paper-card: #fffdf8;
+    --paper-kraft: #efe3ce;
+    --paper-line: #e6dac6;
+    --ink-primary: #2d2622;
+    --ink-muted:  #6c6056;
+    --ink-faint: #9b8e82;
+    --washi-coral: #efb4a4;
+    --washi-sage: #bfd3b5;
+    --washi-butter: #f4d98c;
+    --washi-sky: #b9cfdc;
+    --stamp-guilty: #c65344;
+    --stamp-innocent: #4b7c68;
 }
 
+/* Tailwind CSS v4 directive; not a standard CSS at-rule. */
+/* stylelint-disable at-rule-no-unknown */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-paper-bg: var(--paper-bg);
+    --color-paper-card: var(--paper-card);
+    --color-paper-kraft: var(--paper-kraft);
+    --color-paper-line: var(--paper-line);
+    --color-ink-primary: var(--ink-primary);
+    --color-ink-muted: var(--ink-muted);
+    --color-ink-faint: var(--ink-faint);
+    --color-washi-coral: var(--washi-coral);
+    --color-washi-sage: var(--washi-sage);
+    --color-washi-butter: var(--washi-butter);
+    --color-washi-sky: var(--washi-sky);
+    --color-stamp-guilty: var(--stamp-guilty);
+    --color-stamp-innocent: var(--stamp-innocent);
+    --font-serif: var(--font-fraunces);
+    --font-sans: var(--font-jakarta);
+    --font-hand: var(--font-caveat);
+    --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.desk-grid {
+    background-color: #f3ecdd;
+    background-image:
+        radial-gradient(#d8ccb8 1.15px, transparent 1.15px),
+        radial-gradient(#e4dac8 1px, #f3ecdd 1px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+}
+
+.ruled-paper {
+    background-color: #fffdf8;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(214, 200, 179, 0.45) 31px,
+        rgba(214, 200, 179, 0.45) 32px
+    );
+    background-position: 0 12px;
+}
+
+.paper-grain {
+    background-image:
+        radial-gradient(rgba(64, 48, 34, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(64, 48, 34, 0.025) 1px, transparent 0);
+        background-size: 18px 18px;
+        background-position: 0 0, 9px 9px;
+}
+
+.stamp-border {
+    box-shadow:
+        0 2px 0 rgba(45, 38, 34, 0.06),
+        0 12px 28px -12px rgba(72, 54, 38, 0.16);
+}
+
+::selection {
+    background-color: #f4d98c;
+    color: #2d2622;
 }
